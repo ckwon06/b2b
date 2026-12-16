@@ -1,0 +1,886 @@
+/*
+ * b2b's landing page. The scroll story and these styles are adapted from the
+ * Glyph Fan Motion template by Kedhareswer Naidu (https://kedhar.pages.dev),
+ * MIT License, Copyright (c) 2026 Kedhareswer Naidu.
+ */
+
+.gf-root {
+  --gut: clamp(16px, 2.8vw, 40px);
+  position: relative;
+  width: 100%;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.gf-root *,
+.gf-root *::before,
+.gf-root *::after {
+  box-sizing: border-box;
+}
+.gf-root img {
+  max-width: none;
+  display: block;
+}
+.gf-root :where(a, button) {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+}
+.gf-root :where(h1, h2, p, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+.gf-trackA {
+  position: relative;
+  height: calc(var(--gf-h) * 7.6);
+}
+.gf-stageA {
+  position: sticky;
+  top: 0;
+  height: var(--gf-h);
+  overflow: hidden;
+  background: var(--background);
+}
+.gf-nav {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+  padding: 0 var(--gut);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.gf-nav [data-n] {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gf-nav [data-n].gf-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gf-logo {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.gf-logo i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-bottom: 3px;
+}
+.gf-links {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 22px;
+}
+.gf-links a {
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.gf-links a.gf-cur {
+  color: var(--text);
+  font-weight: 600;
+}
+.gf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gf-pill b {
+  font-weight: 600;
+  transition: transform 0.25s;
+}
+.gf-h1 {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(var(--gf-h) * 0.26); /* above the CDJ peeking up from below */
+  text-align: center;
+  font-size: clamp(30px, 7.8vw, 150px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  white-space: nowrap;
+  will-change: transform;
+}
+.gf-h1row {
+  display: inline-block;
+  margin-top: -0.55em;
+}
+.gf-h1meas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+}
+.gf-h1meas span {
+  display: inline-block;
+}
+.gf-slot {
+  position: relative;
+  display: inline-block;
+  text-align: left;
+  height: 1.1em;
+  vertical-align: top;
+  transition: width 0.42s cubic-bezier(0.25, 0.9, 0.25, 1);
+}
+.gf-slot.gf-now,
+.gf-slot.gf-now * {
+  transition: none !important;
+}
+.gf-ic {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.78em;
+  height: 0.78em;
+  transform: translate(-50%, -46%) scale(0) rotate(-25deg);
+  opacity: 0;
+  transition:
+    transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.16s;
+}
+.gf-ic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gf-slot[data-s='1'] .gf-ic {
+  transform: translate(-50%, -46%) scale(1) rotate(0deg);
+  opacity: 1;
+}
+.gf-slot[data-s='2'] .gf-ic {
+  transform: translate(-50%, -46%) scale(0.15) rotate(35deg);
+  opacity: 0;
+  transition:
+    transform 0.26s ease-in,
+    opacity 0.2s ease-in;
+}
+.gf-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.12em) scaleY(0.4) rotate(10deg);
+  transform-origin: 50% 80%;
+  transition:
+    opacity 0.22s ease 0.08s,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s;
+}
+.gf-slot[data-s='2'] .gf-ch {
+  opacity: 1;
+  transform: translateY(0) scaleY(1) rotate(0deg);
+}
+.gf-plane {
+  position: absolute;
+  z-index: 21;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--text);
+}
+.gf-plane svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gf-card {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: var(--gf-cw, 240px);
+  aspect-ratio: 3/4;
+  border-radius: calc(var(--gf-cw, 240px) * 0.06);
+  overflow: hidden;
+  background: var(--surface);
+  outline: 1px solid var(--edge);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 18px 36px -14px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.gf-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.gf-h2wrap {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: calc(var(--gf-h) * 0.47);
+  transform: translate(-50%, -50%);
+  width: min(92%, 900px);
+  text-align: center;
+  pointer-events: none;
+}
+.gf-h2wrap a {
+  pointer-events: auto;
+}
+.gf-h2 {
+  font-size: clamp(24px, 3.7vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.gf-l {
+  display: block;
+}
+.gf-h2 [style],
+.gf-sub,
+.gf-cta {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(0.25em);
+  transition:
+    opacity 0.5s ease,
+    filter 0.5s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: 0s;
+}
+.gf-h2wrap.gf-on [style],
+.gf-h2wrap.gf-on .gf-sub,
+.gf-h2wrap.gf-on .gf-cta {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition-delay: calc(var(--d) * 70ms);
+}
+.gf-g {
+  color: var(--muted);
+}
+.gf-chip {
+  position: relative;
+  display: inline-block !important;
+  width: 1.18em;
+  height: 0.92em;
+  vertical-align: -0.12em;
+  border-radius: 0.2em;
+  overflow: hidden;
+}
+.gf-chip.gf-gone {
+  visibility: hidden;
+}
+/* The headline chip holds the CDJ's centre label; the drawn CDJ shrinks into it. */
+.gf-chip .gf-label {
+  width: auto;
+  height: 80%;
+  box-shadow: 0 0 0 1px #3a3a3f;
+}
+.gf-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 55% at 72% 45%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(30% 40% at 20% 85%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #5b7fc0 0%, #7a9dd4 55%, #9bb8e2 100%);
+}
+.gf-h2wrap .gf-sub {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.gf-sub {
+  margin-top: 14px;
+  font-size: clamp(12px, 0.95vw, 15px);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.gf-h2wrap .gf-cta {
+  display: inline-flex;
+  margin-top: 18px;
+}
+.gf-panel {
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gf-devwrap {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+}
+.gf-dev {
+  position: absolute;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 30px 40px rgba(20, 40, 90, 0.35));
+}
+.gf-cdj {
+  z-index: 5; /* under the cards, which fly out of its display */
+}
+.gf-devscreen {
+  position: absolute;
+  left: 32%; /* over the platter's centre label */
+  top: 32%;
+  width: 36%;
+  height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1a1a, #000 70%);
+  opacity: 0;
+}
+.gf-skytext {
+  position: absolute;
+  z-index: 55;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+  font-size: clamp(22px, 3.3vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.gf-skytext p {
+  position: absolute;
+}
+.gf-st1 {
+  left: var(--gut);
+  top: var(--gut);
+}
+.gf-st2 {
+  right: var(--gut);
+  bottom: var(--gut);
+  text-align: right;
+}
+.gf-skytext span {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.3em);
+  transition:
+    opacity 0.55s ease,
+    filter 0.55s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gf-skytext.gf-on span {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+.gf-skytext.gf-on .gf-st2 span {
+  transition-delay: 0.25s;
+}
+.gf-skytext .gf-g2 {
+  color: rgba(255, 255, 255, 0.62);
+}
+.gf-blackout {
+  position: absolute;
+  z-index: 60;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+.gf-trackB {
+  position: relative;
+  height: calc(var(--gf-h) * 5);
+  background: #000;
+}
+.gf-stageB {
+  position: sticky;
+  top: 0;
+  height: var(--gf-h);
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+.gf-ring {
+  position: absolute;
+  width: calc(var(--gf-h) * (0.6 + var(--i) * 0.18));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  top: calc(var(--gf-h) * (0.08 + var(--i) * 0.17));
+  left: calc(30% + var(--i) * 26%);
+  pointer-events: none;
+}
+.gf-line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  white-space: nowrap;
+  font-size: clamp(30px, 5.2vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  will-change: transform;
+}
+.gf-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.gf-stageB .gf-line > * {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.gf-stageB.gf-in .gf-line > * {
+  opacity: 1;
+}
+.gf-c {
+  display: inline-block;
+}
+.gf-w.gf-g {
+  color: #7a7a7a;
+}
+.gf-w.gf-w {
+  color: #fff;
+}
+.gf-two {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.02;
+  margin-right: 0.35em;
+}
+.gf-tl {
+  display: block;
+}
+.gf-pop {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(var(--dy, 0)) scale(0) rotate(-30deg);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s;
+}
+.gf-pop.gf-on {
+  transform: translateY(var(--dy, 0)) scale(1) rotate(0deg);
+  opacity: 1;
+}
+.gf-icon img,
+.gf-float img {
+  height: 100%;
+  width: auto;
+}
+.gf-icon svg {
+  display: block;
+}
+.gf-anchor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: middle;
+}
+.gf-float {
+  position: absolute;
+}
+.gf-stkgroup {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  vertical-align: middle;
+}
+.gf-stkpos {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.gf-stk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-block;
+  padding: 0.32em 0.7em;
+  border-radius: 0.3em;
+  font-size: 0.3em;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #141414;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(var(--r)) scale(0);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s;
+}
+.gf-stk.gf-on {
+  transform: rotate(var(--r)) scale(1);
+  opacity: 1;
+}
+.gf-stkgroup .gf-stk {
+  font-size: 0.4em;
+}
+.gf-stkgroup .gf-stk {
+  transform: translateY(-50%) rotate(var(--r)) scale(0);
+}
+.gf-stkgroup .gf-stk.gf-on {
+  transform: translateY(-50%) rotate(var(--r)) scale(1);
+}
+.gf-trackC {
+  position: relative;
+  height: calc(var(--gf-h) * 3.5);
+  background: #000;
+}
+.gf-stageC {
+  position: sticky;
+  top: 0;
+  height: var(--gf-h);
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  perspective: 1200px;
+}
+.gf-ringC {
+  left: 8%;
+  top: 40%;
+}
+.gf-nhead {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  top: calc(var(--gf-h) * 0.1);
+  text-align: center;
+  font-size: clamp(24px, 3.5vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.gf-nhead [style] {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(0.25em);
+  transition:
+    opacity 0.5s,
+    filter 0.5s,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gf-nhead.gf-on [style] {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition-delay: calc(var(--d) * 80ms);
+}
+.gf-g3 {
+  color: #7a7a7a;
+}
+.gf-badges {
+  display: inline-flex !important;
+  vertical-align: 0.04em;
+}
+.gf-badges i {
+  display: inline-grid;
+  place-items: center;
+  height: 1.9em;
+  min-width: 1.9em;
+  padding: 0 0.5em;
+  border-radius: 0.95em;
+  font-style: normal;
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0;
+  border: 0.16em solid #000;
+  margin-left: -0.35em;
+}
+.gf-b1 {
+  background: #ff5fa8;
+  color: #fff;
+}
+.gf-b2 {
+  background: #fff;
+  color: #2747ff;
+  transform: rotate(-8deg);
+}
+.gf-b3 {
+  background: #fff;
+  color: #111;
+  transform: rotate(6deg);
+}
+.gf-note {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  top: 0;
+  width: var(--gf-nw, 260px);
+  aspect-ratio: 1/1.3;
+  padding: calc(var(--gf-nw, 260px) * 0.075);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #161616;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='4'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--nc);
+  background-size: cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  will-change: transform;
+}
+.gf-note blockquote {
+  font-size: calc(var(--gf-nw, 260px) * 0.062);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+.gf-note figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: calc(var(--gf-nw, 260px) * 0.045);
+  line-height: 1.2;
+}
+.gf-note figcaption b {
+  display: block;
+  font-weight: 600;
+}
+.gf-note figcaption small {
+  display: block;
+  font-size: 0.85em;
+  opacity: 0.65;
+}
+.gf-av {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 50%;
+  background: #161616;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+@media (max-width: 760px) {
+  .gf-links {
+    display: none;
+  }
+  .gf-nav {
+    height: 56px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .gf-links a:hover {
+    color: var(--text);
+  }
+  .gf-pill:hover b {
+    transform: translateX(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf-root * {
+    transition: none !important;
+  }
+}
+
+/* Emoji in the sentence, in place of the template's pictures. */
+.gf-emoji {
+  line-height: 1;
+}
+
+/* The closing screen: where visitors go next. */
+.gf-end {
+  position: relative;
+  min-height: var(--gf-h);
+  display: grid;
+  place-content: center;
+  gap: 24px;
+  padding: 48px var(--gut);
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+.gf-end h2 {
+  font-size: clamp(32px, 6vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.gf-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.gf-end .gf-pill {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.gf-pill-quiet {
+  background: transparent;
+  color: #fff !important;
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+.gf-credit {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+.gf-credit a {
+  text-decoration: underline;
+}
+
+/* The sentence's CDJ playhead and the faint waveform behind it. */
+.gf-sentence-wave {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: calc(var(--gf-h) * 9);
+  height: 38%;
+  opacity: 0.13;
+  will-change: transform;
+}
+.gf-sentence-wave rect {
+  fill: #2f6bff;
+}
+.gf-sentence-playhead {
+  position: absolute;
+  z-index: 2;
+  left: 64%;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  background: #ff2d3d;
+  box-shadow: 0 0 10px rgba(255, 45, 61, 0.8);
+  opacity: 0.85;
+}
+.gf-sentence-playhead::before,
+.gf-sentence-playhead::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  border: 7px solid transparent;
+}
+.gf-sentence-playhead::before {
+  top: -2px;
+  border-top-color: #ff2d3d;
+}
+.gf-sentence-playhead::after {
+  bottom: -2px;
+  border-bottom-color: #ff2d3d;
+}
+
+/* The notes scene's memory cues: one per note, lit as the note lands. */
+.gf-cuebar {
+  position: absolute;
+  z-index: 5;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: 4%;
+  height: 44px;
+}
+.gf-cuebar-wave {
+  opacity: 0.3;
+}
+.gf-cuebar-wave rect {
+  fill: #2f6bff;
+}
+.gf-cuebar-mark {
+  position: absolute;
+  top: -22px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: var(--nc);
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  transform: translateX(-50%) scale(0.85);
+  opacity: 0.35;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s,
+    box-shadow 0.3s;
+}
+.gf-cuebar-mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--nc);
+}
+.gf-cuebar-mark.gf-on {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  box-shadow: 0 0 16px var(--nc);
+}
+
+/* The closing PLAY button. */
+.gf-play {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3a3a3f, #141416 70%);
+  box-shadow:
+    inset 0 0 0 7px #2bdc5f,
+    0 0 36px rgba(43, 220, 95, 0.55);
+  color: #fff !important;
+  font-size: 26px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  animation: gf-play-glow 1.6s ease-in-out infinite;
+}
+.gf-play:hover,
+.gf-play:focus-visible {
+  transform: scale(1.06);
+  box-shadow:
+    inset 0 0 0 7px #2bdc5f,
+    0 0 56px rgba(43, 220, 95, 0.85);
+}
+@keyframes gf-play-glow {
+  50% {
+    box-shadow:
+      inset 0 0 0 7px #2bdc5f,
+      0 0 18px rgba(43, 220, 95, 0.35);
+  }
+}
+.gf-play-caption {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf-play {
+    animation: none;
+  }
+}

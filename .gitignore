@@ -1,0 +1,31 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+node_modules/
+dist/
+.env
+xcuserdata/
+DerivedData/
+__pycache__/
+.venv/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+output/
+samples/
+*.local
+npm-debug.log*
+
+# Vercel project link and local builds (vercel link / vercel build)
+.vercel
+
+# Local secrets (kept out of git)
+.env.local
+.env*
+!.env.example

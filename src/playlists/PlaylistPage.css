@@ -1,0 +1,271 @@
+.playlist-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.playlist-header-cover {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.playlist-kind {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.playlist-header h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.playlist-meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .playlist-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .playlist-header-cover {
+    width: 160px;
+  }
+}
+
+.add-song-form .notice {
+  margin: 0;
+}
+
+.playlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.button-danger:hover {
+  box-shadow: inset 0 0 0 1px var(--error);
+  color: var(--error);
+}
+
+.rename-form {
+  margin: 8px 0;
+}
+
+.playlist-songs .track-row,
+.track-header {
+  grid-template-columns: 32px 44px minmax(0, 2fr) minmax(0, 1fr) 48px 48px 56px 144px;
+}
+
+.track-header {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.track-header span:first-child {
+  text-align: right;
+}
+
+.track-music {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.track-key {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.track-list-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.notation-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notation-switch span {
+  margin-right: 4px;
+}
+
+.notation-switch button {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.notation-switch button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  .playlist-songs .track-row,
+  .track-header {
+    grid-template-columns: 24px 44px minmax(0, 1fr) 40px 40px 144px;
+  }
+
+  .playlist-songs .track-duration,
+  .track-header .track-duration {
+    display: none;
+  }
+}
+
+.play-all-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--accent-glow);
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 80ms;
+}
+
+.play-all-button:not(:disabled):hover {
+  transform: scale(1.06);
+}
+
+.play-all-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.playlist-actions {
+  align-items: center;
+}
+
+.song-button.download-button {
+  width: auto;
+  height: 26px;
+  margin: 0 6px 0 0;
+  padding: 0 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.download-button:not(:disabled):hover {
+  color: var(--ok);
+}
+
+.source-badge {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.source-spotify {
+  background: rgb(30 215 96 / 0.18);
+  color: #1ed760;
+}
+
+.source-soundcloud {
+  background: rgb(255 85 0 / 0.18);
+  color: #ff7a33;
+}
+
+.source-youtube {
+  background: rgb(255 0 51 / 0.16);
+  color: #ff4d6a;
+}
+
+.song-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.song-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.song-button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.song-button:not(:disabled):hover,
+.song-button:not(:disabled):focus-visible {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.remove-button {
+  font-size: 22px;
+}
+
+.remove-button:not(:disabled):hover,
+.remove-button:not(:disabled):focus-visible {
+  color: var(--error);
+}
+
+/* Dragging a song: the held row floats above, the others slide out of its way. */
+.playlist-songs .track-row {
+  touch-action: pan-y;
+}
+
+.playlist-songs .drag-lifted {
+  position: relative;
+  z-index: 2;
+  background: var(--raised);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.45);
+  cursor: grabbing;
+}
+
+.playlist-songs .drag-shifting {
+  transition: transform 150ms ease;
+}
+
+.reorder-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}

@@ -1,0 +1,285 @@
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.unknown-messages {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.unknown-messages ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+/* Recording transitions */
+
+.take-panel {
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+.take-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.take-hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.take-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.take-recording-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--error);
+  animation: take-pulse 1s ease-in-out infinite;
+}
+
+@keyframes take-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.take-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.new-take-title {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.take-name {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.take-name input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.take-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.take-name input:focus,
+.take-field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.take-name input[aria-invalid='true'],
+.take-field input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.new-take .form-problem {
+  margin-top: 8px;
+}
+
+.take-message {
+  margin: 12px 0 0;
+}
+
+.replay-status {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.replay-check {
+  margin: 0 0 12px;
+}
+
+.kept-takes {
+  margin-top: 24px;
+}
+
+.kept-takes h2,
+.rekordbox-panel h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.kept-takes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kept-take {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+}
+
+.kept-take:hover {
+  background: var(--raised);
+}
+
+.kept-take-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.kept-take-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.take-panel button:disabled,
+.kept-takes button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rekordbox-panel {
+  margin-top: 24px;
+}
+
+.rekordbox-playlist {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+.rekordbox-playlist select {
+  padding: 6px 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.rekordbox-tracks {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rekordbox-tracks th,
+.rekordbox-tracks td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+}
+
+.rekordbox-tracks th {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rekordbox-track-name {
+  display: block;
+  font-weight: 600;
+}
+
+/* Songs read from the rekordbox window */
+
+.watch-decks,
+.take-decks {
+  margin: 12px 0 8px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.take-deck-label {
+  display: inline-block;
+  min-width: 56px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.kept-take .take-songs {
+  flex-basis: 100%;
+  order: 3;
+}
+
+.kept-take .take-decks {
+  margin: 4px 0;
+}
+
+.take-changes summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.take-changes ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.take-songs-editor {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.take-songs-editor legend {
+  padding: 0 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.take-field {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 140px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.take-field-time {
+  flex: 0 0 84px;
+  min-width: 84px;
+}

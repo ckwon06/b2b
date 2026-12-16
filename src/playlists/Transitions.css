@@ -1,0 +1,304 @@
+/* The gap between two songs holds the transition from one into the next. */
+.playlist-songs .track-row {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.transition-mark {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  padding-left: 88px;
+  pointer-events: none; /* only the button takes clicks, so the gap still drags its row */
+}
+
+.transition-mark-placed::before {
+  content: '';
+  position: absolute;
+  left: 44px;
+  right: 12px;
+  top: 50%;
+  border-top: 1px dashed var(--accent);
+  opacity: 0.5;
+}
+
+.transition-mark-button {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 60%;
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+/* An empty gap shows its + only when the pointer or keyboard is near it. */
+.track-row:hover .transition-mark-button,
+.transition-mark-button:focus-visible {
+  opacity: 1;
+}
+
+.transition-mark-button:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.transition-mark-placed .transition-mark-button {
+  opacity: 1;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.transition-mark-placed .transition-mark-button:hover {
+  color: var(--on-accent);
+  filter: brightness(1.1);
+}
+
+/* On touch screens there is no hover, so the + always shows, faintly. */
+@media (hover: none) {
+  .transition-mark-button {
+    opacity: 0.6;
+  }
+}
+
+.transition-dialog {
+  width: min(1100px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 28px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.transition-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.transition-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.transition-kind {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.transition-title {
+  margin: 4px 48px 8px 0;
+}
+
+.transition-songs {
+  margin: 0 0 4px;
+  color: var(--muted);
+}
+
+.transition-songs strong {
+  color: var(--text);
+}
+
+.transition-controls,
+.transition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.transition-actions {
+  margin: 0 0 0 auto;
+}
+
+.transition-board {
+  margin-top: 16px;
+}
+
+.transition-choices {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transition-choice {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.transition-choice:hover,
+.transition-choice:focus-visible {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+.transition-choice-name {
+  font-weight: 600;
+}
+
+.transition-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .transition-mark {
+    padding-left: 32px;
+  }
+
+  .transition-dialog {
+    padding: 20px 16px;
+  }
+}
+
+.share-link {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.transition-dialog-small {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.share-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.share-icon-button:hover:not(:disabled),
+.share-icon-button:focus-visible {
+  border-color: var(--text);
+  background: var(--raised);
+}
+
+.share-icon-button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.share-link-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* The share popup rises a little into place while the page behind it blurs. */
+.transition-dialog-small[open] {
+  animation: popup-rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.transition-dialog-small[open]::backdrop {
+  animation: popup-backdrop 0.28s ease-out;
+}
+
+@keyframes popup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+@keyframes popup-backdrop {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-dialog-small[open],
+  .transition-dialog-small[open]::backdrop {
+    animation: none;
+  }
+}
+
+/* After a tap, the share icon turns into a check mark for a moment: the link is copied. */
+.share-icon-copied,
+.share-icon-copied:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.share-icon-copied svg {
+  animation: share-check-pop 0.2s ease-out;
+}
+
+@keyframes share-check-pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+/* Read out by screen readers only. */
+.share-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-icon-copied svg {
+    animation: none;
+  }
+}

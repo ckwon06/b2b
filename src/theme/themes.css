@@ -1,0 +1,197 @@
+/*
+ * Each theme overrides the variables set on :root in index.css.
+ * Studio is the default, so it is :root itself.
+ */
+
+:root[data-theme='ibiza'] {
+  --background: #ece4d4;
+  --surface: #f6f1e6;
+  --raised: #e9e0cd;
+  --edge: #cbbfa6;
+  --text: #1c1a17;
+  --muted: #6e6556;
+  --accent: #d7261e;
+  --on-accent: #fff;
+  --ok: #138a8a;
+  --warn: #e07a1f;
+  --error: #b3141c;
+
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: Futura, 'Avenir Next', 'Century Gothic', sans-serif;
+  --display-weight: 700;
+  --display-case: lowercase;
+  --display-tracking: -0.045em;
+  /* the landing-style headings (BlurIn) use the theme's own heading type */
+  --headline-weight: var(--display-weight);
+  --headline-tracking: var(--display-tracking);
+  --radius: 6px;
+  --radius-large: 10px;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --page-background: var(--paper-grain), #ece4d4;
+  --hero: var(--paper-grain), #f3ecdd;
+  --hero-text: #1c1a17;
+  --panel-shadow: 0 1px 0 #d8ccb3, 0 12px 30px rgb(90 60 20 / 0.08);
+
+  color-scheme: light;
+}
+
+/* Ibiza's hero is a travel poster: an orange sun setting into a turquoise sea. */
+:root[data-theme='ibiza'] .home-hero::before {
+  content: '';
+  position: absolute;
+  right: 8%;
+  bottom: 22%;
+  width: clamp(120px, 22vw, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f9a24a, #ee6b23);
+}
+
+:root[data-theme='ibiza'] .home-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 26%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgb(255 255 255 / 0.18) 9px 11px),
+    linear-gradient(180deg, #2fa3a8, #0f6f7a);
+}
+
+:root[data-theme='ibiza'] .home-hero .hero-copy {
+  margin-bottom: 18%;
+}
+
+:root[data-theme='ibiza'] .home-hero .scroll-cue {
+  position: relative;
+  color: #f6f1e6;
+}
+
+:root[data-theme='ibiza'] .eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+:root[data-theme='ibiza'] .eyebrow::before {
+  content: '● ';
+  color: var(--accent);
+}
+
+:root[data-theme='ibiza'] .playlist-header h1,
+:root[data-theme='ibiza'] .page-title {
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--text);
+}
+
+/* Playlist cards are tickets: a dashed tear line under the cover. */
+:root[data-theme='ibiza'] .playlist-card {
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--edge);
+}
+
+:root[data-theme='ibiza'] .playlist-card .playlist-cover {
+  padding-bottom: 0;
+  margin-bottom: 10px;
+  box-shadow: none;
+}
+
+:root[data-theme='ibiza'] .playlist-card-name {
+  padding-top: 8px;
+  border-top: 1px dashed var(--muted);
+}
+
+:root[data-theme='house-party'] {
+  --background: #1b0b33;
+  --surface: #26104a;
+  --raised: #3a1a6b;
+  --edge: #5a3396;
+  --text: #fff5fd;
+  --muted: #c9b2ec;
+  --accent: #ffd23f;
+  --on-accent: #1b0b33;
+  --ok: #3df5a7;
+  --warn: #ff9f1c;
+  --error: #ff5c8a;
+
+  --font-body: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Arial Black', 'Helvetica Neue', Impact, sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.03em;
+  /* the landing-style headings (BlurIn) use the theme's own heading type */
+  --headline-weight: var(--display-weight);
+  --headline-tracking: var(--display-tracking);
+  --radius: 14px;
+  --radius-large: 22px;
+  --page-background:
+    radial-gradient(circle at 15% 20%, rgb(255 60 172 / 0.35), transparent 35%),
+    radial-gradient(circle at 85% 30%, rgb(70 120 255 / 0.35), transparent 35%),
+    radial-gradient(circle at 50% 100%, rgb(255 210 63 / 0.25), transparent 40%), #1b0b33;
+  --hero: linear-gradient(120deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
+  --hero-text: #fff;
+  --panel-shadow: 0 10px 40px rgb(255 60 172 / 0.18);
+}
+
+:root[data-theme='club'] {
+  --background: #000;
+  --surface: #07080a;
+  --raised: #121418;
+  --edge: #23272e;
+  --text: #e9fbff;
+  --muted: #7c8a92;
+  --accent: #00f0ff;
+  --on-accent: #000;
+  --ok: #39ff88;
+  --warn: #ffcc00;
+  --error: #ff2d55;
+
+  --font-body: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-display: 'Helvetica Neue', Arial, sans-serif;
+  --display-weight: 800;
+  --display-case: uppercase;
+  --display-tracking: 0.04em;
+  /* the landing-style headings (BlurIn) use the theme's own heading type */
+  --headline-weight: var(--display-weight);
+  --headline-tracking: var(--display-tracking);
+  --radius: 2px;
+  --radius-large: 4px;
+  --page-background:
+    linear-gradient(rgb(0 240 255 / 0.05) 1px, transparent 1px) 0 0 / 100% 40px,
+    linear-gradient(90deg, rgb(0 240 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 100%, #000;
+  --hero:
+    radial-gradient(ellipse at 50% 120%, rgb(0 240 255 / 0.45), transparent 60%),
+    radial-gradient(ellipse at 10% -20%, rgb(255 0 200 / 0.35), transparent 55%), #000;
+  --hero-text: #e9fbff;
+  --panel-shadow: 0 0 0 1px #1a1e24, 0 0 30px rgb(0 240 255 / 0.06);
+  --accent-glow: 0 0 18px rgb(0 240 255 / 0.55);
+}
+
+/* The on-screen FLX4 keeps its hardware look, but its lights follow the theme. */
+:root[data-theme='ibiza'] .board {
+  --glow: #ff6b4a;
+  --pad-glow: #2ad1c4;
+}
+
+:root[data-theme='house-party'] .board {
+  --glow: #ff3cac;
+  --pad-glow: #ffd23f;
+}
+
+:root[data-theme='club'] .board {
+  --glow: #ff2d95;
+  --pad-glow: #00f0ff;
+}
+
+/* Spotify green and SoundCloud orange are too pale to read on Ibiza's sand. */
+:root[data-theme='ibiza'] .source-spotify {
+  color: #0d7a3a;
+}
+
+:root[data-theme='ibiza'] .source-soundcloud {
+  color: #b84200;
+}
+
+:root[data-theme='ibiza'] .source-youtube {
+  color: #b3141c;
+}

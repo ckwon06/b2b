@@ -1,0 +1,226 @@
+/* The player floats at the bottom of the window, over the page, like a card. */
+.player-bar {
+  position: sticky; /* also holds the hidden Spotify and SoundCloud players */
+  bottom: 12px;
+  z-index: 40;
+  width: min(1100px, calc(100% - 2 * var(--gut)));
+  margin: 0 auto 12px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(280px, 2fr) minmax(120px, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-radius: var(--radius-large);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 18px 40px -12px rgb(0 0 0 / 0.55);
+}
+
+.player-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.player-art {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--raised);
+  object-fit: cover;
+}
+
+.player-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.player-name,
+.player-artists {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-name {
+  font-weight: 700;
+}
+
+.player-artists {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* b2b's own controls, centered over a timeline, for every service. */
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.player-controls,
+.player-end {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.player-end {
+  justify-content: flex-end;
+}
+
+.player-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 8px;
+  border: none;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--background);
+  box-shadow: var(--accent-glow);
+  cursor: pointer;
+  transition: transform 80ms;
+}
+
+.player-toggle:not(:disabled):hover {
+  transform: scale(1.06);
+}
+
+.player-toggle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.player-timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.player-time {
+  min-width: 36px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.player-timeline input {
+  flex: 1;
+  height: 4px;
+  margin: 0;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--progress), var(--edge) var(--progress));
+  appearance: none;
+  cursor: pointer;
+}
+
+.player-timeline input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  appearance: none;
+  opacity: 0;
+}
+
+.player-timeline:hover input::-webkit-slider-thumb,
+.player-timeline input:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+/* Spotify's and SoundCloud's own players play the song but stay out of sight. */
+.hidden-player {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.player-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.player-button:not(:disabled):hover,
+.player-button:not(:disabled):focus-visible {
+  background: var(--raised);
+}
+
+/* YouTube's player has to stay visible, so the video sits where the cover goes. */
+.player-video {
+  width: 100px;
+  height: 56px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.player-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.player-open {
+  margin-right: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.player-open:hover {
+  color: var(--text);
+}
+
+.player-problem {
+  margin: 0;
+  color: var(--error);
+}
+
+@media (max-width: 720px) {
+  .player-bar {
+    position: sticky;
+    bottom: 8px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .player-center {
+    grid-column: 1 / -1;
+  }
+
+  .player-end {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

@@ -1,0 +1,92 @@
+.add-to-playlist {
+  position: relative;
+  display: inline-flex;
+}
+
+.add-button {
+  anchor-name: var(--anchor);
+}
+
+.add-menu {
+  position-anchor: var(--anchor);
+  position-area: bottom span-left;
+  position-try-fallbacks: flip-block;
+  width: 260px;
+  max-height: 320px;
+  margin: 6px 0;
+  padding: 8px;
+  overflow-y: auto;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+.add-menu-title {
+  margin: 4px 8px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.add-menu-empty {
+  margin: 4px 8px;
+  font-size: 14px;
+}
+
+.add-menu-empty a {
+  color: var(--text);
+}
+
+.add-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.add-menu li button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.add-menu li button:hover,
+.add-menu li button:focus-visible {
+  background: var(--surface);
+}
+
+.add-menu li button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.add-message:empty {
+  display: none;
+}
+
+.add-message {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--background);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}

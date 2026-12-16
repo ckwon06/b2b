@@ -1,0 +1,107 @@
+/* The sign-in page is a centred column, with its title and notes centred above the form. */
+.account-page {
+  max-width: 460px;
+  margin: 4vh auto 0;
+}
+
+.account-page h1,
+.account-page > .section-note,
+.account-switch {
+  text-align: center;
+}
+
+.account-page h1 {
+  margin: 0 0 8px;
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px 0 16px;
+}
+
+.account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.account-form input {
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.account-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.account-form .button-primary {
+  align-self: stretch; /* full width, lined up with the Google button */
+}
+
+.account-form .button-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.google-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+
+.google-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.account-divider::before,
+.account-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--edge);
+}
+
+.account-hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.account-error {
+  margin: 0;
+  color: var(--error);
+}
+
+.account-switch {
+  color: var(--muted);
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
