@@ -2,7 +2,7 @@
 
 b2b is a web app for DJs who play together. Friends build sets and vaults of songs from Spotify, SoundCloud and YouTube in one place. They can record a transition on a Pioneer DDJ-FLX4 and share it, and it replays on an on-screen copy of the controller. It's for DJs on the FLX4 and rekordbox who are tired of texting each other songs.
 
-<!-- Screenshot goes here -->
+![The b2b home page, with the on-screen DDJ-FLX4](docs/screenshot.png)
 
 ## Try it
 
